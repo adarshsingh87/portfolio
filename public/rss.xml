@@ -6,7 +6,14 @@
     <atom:link href="https://adarshsingh87.com/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Notes by Adarsh Singh on backend systems, protocols, developer tooling, and the decisions behind them.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 26 Oct 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>This site is supposed to rebuild itself every Monday</title>
+      <link>https://adarshsingh87.com/blog/how-this-site-builds-itself</link>
+      <guid isPermaLink="true">https://adarshsingh87.com/blog/how-this-site-builds-itself</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>I write one Markdown file and build scripts derive the rest. A weekly Action redeploys it all. For seven weeks it failed, and nobody noticed.</description>
+    </item>
     <item>
       <title>Agent, harness, interface, tools: what each one is and how much to care</title>
       <link>https://adarshsingh87.com/blog/agent-harness-interface-tools</link>
