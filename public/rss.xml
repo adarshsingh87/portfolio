@@ -8,11 +8,11 @@
     <language>en</language>
     <lastBuildDate>Tue, 01 Dec 2026 00:00:00 GMT</lastBuildDate>
     <item>
-      <title>This site is supposed to rebuild itself every Monday</title>
+      <title>This site rebuilds itself every Monday</title>
       <link>https://adarshsingh87.com/blog/how-this-site-builds-itself</link>
       <guid isPermaLink="true">https://adarshsingh87.com/blog/how-this-site-builds-itself</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
-      <description>I write one Markdown file and build scripts derive the rest. A weekly Action redeploys it all. For seven weeks it failed, and nobody noticed.</description>
+      <description>I write one Markdown file. Build scripts make the share image, sitemap, RSS item and llms.txt entry, and a weekly GitHub Action redeploys the lot.</description>
     </item>
     <item>
       <title>Agent, harness, interface, tools: what each one is and how much to care</title>

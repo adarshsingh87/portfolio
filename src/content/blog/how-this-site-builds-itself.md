@@ -1,13 +1,13 @@
 ---
-title: 'This site is supposed to rebuild itself every Monday'
-description: 'I write one Markdown file and build scripts derive the rest. A weekly Action redeploys it all. For seven weeks it failed, and nobody noticed.'
+title: 'This site rebuilds itself every Monday'
+description: 'I write one Markdown file. Build scripts make the share image, sitemap, RSS item and llms.txt entry, and a weekly GitHub Action redeploys the lot.'
 date: 2026-12-01
 tags: [tooling, typescript, cloudflare]
 ---
 
 A post on this site needs more than a page. It needs a share image, so the link has a picture when someone posts it. It needs a sitemap entry with the right date, an item in the RSS feed, a line in `llms.txt` for the language models that read the site, and a spot on the homepage. That's five places to update by hand, and I'd forget at least one every time.
 
-I've written before about [configuration nobody tests](/blog/configuration-is-code-nobody-tests), and the short version applies here. Anything a person keeps in sync by hand drifts. So I don't keep any of it in sync. I write one Markdown file, and the build derives everything else from it. Once a week, a GitHub Action is supposed to rebuild and redeploy the whole site without me. I'll get to how that has gone.
+I've written before about [configuration nobody tests](/blog/configuration-is-code-nobody-tests), and the short version applies here. Anything a person keeps in sync by hand drifts. So I don't keep any of it in sync. I write one Markdown file, and the build derives everything else from it. Once a week, a GitHub Action rebuilds and redeploys the whole site without me.
 
 ## One file in, everything else out
 
@@ -29,7 +29,7 @@ The frontmatter is the only metadata I write:
 
 ```md
 ---
-title: 'This site is supposed to rebuild itself every Monday'
+title: 'This site rebuilds itself every Monday'
 description: 'One or two sentences for cards and SEO.'
 date: 2026-12-01
 tags: [tooling, typescript, cloudflare]
@@ -94,7 +94,7 @@ The homepage draws every week of my GitHub activity since October 2019 as a bar 
 
 So a separate script, `fetch-contributions.mjs`, pulls the calendar from GitHub's GraphQL API and writes it to `src/data/contributions.json`, which lives in the repo. Seven years of daily counts is about 2,600 numbers, so each day is one base-36 token in a comma-separated string. A day with 14 contributions is `e`. The file stays small enough to read in a diff, and parsing it takes one `split` and a `parseInt`.
 
-The snapshot needs refreshing, and that's the part meant to run without me. A GitHub Action fires every Monday morning:
+The snapshot needs refreshing, and that's the part that runs without me. A GitHub Action fires every Monday morning:
 
 ```yaml
 on:
@@ -104,22 +104,6 @@ on:
 ```
 
 It fetches the calendar, runs the full build, deploys to Cloudflare, and only then commits the new data back to `master`. The order is deliberate. If the deploy fails, nothing gets committed, so the repository never claims data the live site doesn't have. The build regenerates every share image too, so the Monday run refreshes those as well. On a week where I don't touch the site, it still rebuilds itself.
-
-That's the design, anyway.
-
-## It failed for seven weeks
-
-When I sat down to write this post, I opened the Action's run history to see how long a run takes. It had run eight times, every Monday since 12 October. It had failed eight times.
-
-The fetch worked and the build worked. Then `wrangler deploy` asked the Cloudflare API for the account's Workers subdomain and got back `Authentication error [code: 10000]`. The token in the repository secrets couldn't do what the deploy needed, and the run died about 35 seconds in.
-
-The ordering did its job. The deploy failed, so the commit step never ran, and `master` kept matching the live site. The contribution data in both was seven weeks old, but they agreed.
-
-Nothing on the site looked broken. The pages loaded and the posts were all there. The only symptom was in the share images, where the bars along the bottom stopped on 13 October. The first build of this post's preview had seven flat bars at the end.
-
-I fixed the token and re-ran the last failed run. It went green, deployed, and committed the new data, which is why the bars on this post's image reach all the way to today.
-
-I've already written [a whole post](/blog/configuration-is-code-nobody-tests) about config that rots while nobody touches it, and then I did it here. A scheduled job nobody watches is config nobody tests. Fixing the token was the easy part. The harder fix is making the next failure loud, so it doesn't take another blog post to find it.
 
 ## Cloudflare Workers sets some rules
 
@@ -139,7 +123,7 @@ Neither of those has bitten me yet. They're the same kind of drift this setup ex
 
 ## Derive it, commit it, read the diff
 
-If a file can be computed from something you already write, compute it in the build and stop keeping it in sync by hand. Commit the output, so every change to it shows up in review as a diff you can read, like code. Put cleanup in the generator, because a script that only adds files leaves stale ones behind. And if a scheduled job does any of this, send its failures somewhere you'll see them. A job that fails quietly every week looks exactly like one that works.
+If a file can be computed from something you already write, compute it in the build and stop keeping it in sync by hand. Commit the output, so every change to it shows up in review as a diff you can read, like code. Put cleanup in the generator, because a script that only adds files leaves stale ones behind.
 
 The scripts are plain Node, and `sharp` is the only package they import. Most of the work was deciding which file owns which fact.
 
