@@ -54,7 +54,7 @@ function Home() {
             <Registered
               hero
               className="hero-title"
-              text={['Making every', 'system agree.']}
+              text={['The systems that', 'can’t be wrong.']}
             />
           </h1>
           <div className="hero-foot">
@@ -65,13 +65,15 @@ function Home() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                SmokeTrees Digital
+                Smoketrees Digital
               </a>
-              . My team and I build the backends behind other people’s products:
-              a fashion app that learns from swipes, integrations with India’s
-              open commerce network, systems that reconcile stock and money.
-              Nearly all of it lives in private repositories, so this site shows
-              you the shape of it.
+              , a software studio in Bengaluru. I make the architecture calls
+              and still spend half my week in the code. We build the backends
+              that other companies’ stock, orders, and money run through:
+              reconciliation that went from three weeks to twenty minutes, gift
+              card integrations on India’s open commerce network, the orders and
+              payouts behind a swipe-driven fashion app. Most of that code is
+              private, so below are working sketches of four systems.
             </p>
             <nav className="hero-index" aria-label="Case studies">
               <p>Four systems</p>
@@ -100,9 +102,9 @@ function Home() {
           <header className="section-head">
             <Registered as="h2" id="work-title" text="Four systems, up close" />
             <p>
-              Three of the four are private. For those I can describe the
-              problem, the decisions, and the outcome, and draw you a working
-              sketch. The fourth is open source, so you can read every line.
+              The first three are client work, so you get the problem, the
+              decisions, and the outcome, with a working sketch in place of the
+              code. The fourth is open source, so you can read every line.
             </p>
           </header>
         </div>
@@ -150,14 +152,15 @@ function Home() {
               as="h2"
               id="story-title"
               className="story-title"
-              text="I started with websites written by hand. Now I write the part underneath."
+              text="I started with websites written by hand. Now I run the team that builds what’s underneath."
             />
             <div className="story-copy">
               <p>
-                I studied Computer Science at VIT Vellore and started out
-                writing websites by hand for small businesses. These days I
-                spend about half my time on architecture and delivery calls, and
-                the other half still writing code.
+                I studied Computer Science at VIT Vellore and built freelance
+                websites for small businesses while I was there. I went
+                full-time at Smoketrees in 2023. These days about half my week
+                goes to architecture and delivery calls, and the other half I
+                still write code.
               </p>
               <p>
                 Arch Linux, Hyprland, Neovim, Ghostty, and fish. My desktop
@@ -172,8 +175,8 @@ function Home() {
               <h3 id="record-title">The record</h3>
               <p>
                 {TOTAL} GitHub contributions since October 2019, private
-                repositories included. The jump in 2023 is the year my work
-                moved into private repositories.
+                repositories included. The count jumps in 2023, the year I went
+                full-time at Smoketrees.
               </p>
             </header>
             <Record />

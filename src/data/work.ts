@@ -1,6 +1,6 @@
 // Every claim here traces back to a repository, a published post, a public
-// SmokeTrees case study (smoketrees.in/work), or copy from the previous
-// version of this site. Client work is described at the level SmokeTrees
+// Smoketrees case study (smoketrees.in/work), or copy from the previous
+// version of this site. Client work is described at the level Smoketrees
 // already publishes, and credited to the team.
 
 export type Visibility = 'open' | 'private'
@@ -30,61 +30,55 @@ export type Project = {
 
 export const CASES: Project[] = [
   {
-    slug: 'fomofy',
-    title: 'Fomofy',
-    line: 'A fashion app where every swipe teaches the feed what to show next.',
-    period: '2025 to now',
-    role: 'Led the backend, as CTO of the team that built it',
+    slug: 'reconciliation',
+    title: 'Reconciliation',
+    line: 'Systems that make every source agree about the same stock and the same money.',
+    period: '2024 to now',
+    role: 'Set the architecture, built with the Smoketrees team',
     visibility: 'private',
-    stack: ['TypeScript', 'Express', 'PostgreSQL', 'Redis', 'Flutter'],
+    stack: ['Go', 'TypeScript', 'PostgreSQL'],
     links: [
-      { label: 'myfomo.in', href: 'https://myfomo.in/' },
       {
-        label: 'SmokeTrees case study',
-        href: 'https://smoketrees.in/work/fomofy-app',
+        label: 'Smoketrees case study: reconciliation',
+        href: 'https://smoketrees.in/work/primarc-reconciliation',
+      },
+      {
+        label: 'Smoketrees case study: commissions',
+        href: 'https://smoketrees.in/work/primarc-commission',
       },
     ],
     facts: [
       {
-        value: 'Live',
-        label: 'on iOS and Android, built for Kreative Motion Ventures',
+        value: '3 wk → 20 min',
+        label: 'to reconcile stock across every platform',
       },
       {
-        value: '6',
-        label:
-          'style signals behind each feed: trends, size, body type, comfort, occasion, skin tone',
+        value: '1,00,000+',
+        label: 'units reconciled each week without manual work',
       },
-      {
-        value: 'Fewer',
-        label: 'colour-related returns, with add-to-cart conversion up',
-      },
+      { value: '67%', label: 'less manual finance effort on commission runs' },
     ],
-    artifact: 'swipe',
+    artifact: 'ledger',
     summary:
-      'Fomofy replaces the endless product grid with a feed you swipe through one piece at a time. We built it for Kreative Motion Ventures: a feed that learns from every swipe, colour matching against skin tone, virtual try-on, and the orders, shipping, and brand payouts underneath.',
+      'A marketplace business ran its stock across five systems that never agreed, and its money across exports with different columns and different ideas of the truth. Reconciling by hand took weeks every month. We built systems that read every source, match them, and leave a person only the rows that disagree.',
     sections: [
       {
-        heading: 'What it is',
+        heading: 'Five systems, five truths',
         body: [
-          'Fomofy is a fashion shopping app for iOS and Android, built by our team for Kreative Motion Ventures. Generic feeds ignored size, body type, and taste, so discovery felt like noise. Fomofy builds the feed from each shopper’s own signals instead, and shows curated homegrown labels one piece at a time. Keep it or pass.',
+          'Stock lived in an ERP, an order management system, Amazon, Flipkart, and dark stores. Money lived in storefront, payment gateway, courier, and warehouse exports. Each had its own version of events, and the result was overselling, stockouts, and a finance team that spent its month lining up spreadsheets.',
         ],
       },
       {
-        heading: 'Every swipe is a signal',
+        heading: 'Formats as data, not code',
         body: [
-          'The feed learns from what you keep and what you pass. That only works if every product is described the same way the shopper is, so each piece carries its fit, fabric, colour family, and occasion, and the ranking compares like with like.',
+          'The readers for each source sit on file and column configurations stored as data. When a provider renames a column or ships a new export format, the fix is a config change, not a deploy. Retention filters by month and year keep the working set small enough to search and sort quickly.',
         ],
       },
       {
-        heading: 'Colour and fit',
+        heading: 'Leave people the exceptions',
         body: [
-          'Skin-tone matching detects tone and undertone, maps it to a palette, and flags which colours complement or clash, which powers a “best for you” filter. Virtual try-on overlays a garment on a photo the shopper uploads. Both went after the most common reason for a return.',
-        ],
-      },
-      {
-        heading: 'The commerce underneath',
-        body: [
-          'Brands bring their catalogues in through Shopify. Orders, shipping across several couriers, returns, and brand payouts each sit behind a single interface, so adding a courier or a payment rule does not mean touching order code.',
+          'Matching is the easy part. The design work is in what happens to the rows that do not match: they get flagged with the reason, the moment they appear, so finance starts from the problem instead of from the spreadsheet.',
+          'Reconciliation went from three weeks to twenty minutes, across more than 1,00,000 units a week. On the commission side, refunds adjust payouts automatically with a full audit trail, and manual finance effort dropped by 67 percent while volume grew tenfold.',
         ],
       },
     ],
@@ -94,7 +88,7 @@ export const CASES: Project[] = [
     title: 'ONDC integrations',
     line: 'Gift cards and B2B retail on India’s open commerce network, from both sides of the protocol.',
     period: '2023 to now',
-    role: 'Architecture and integration work, with the SmokeTrees team',
+    role: 'Set the architecture and built the integrations with the Smoketrees team',
     visibility: 'private',
     stack: [
       'TypeScript',
@@ -106,7 +100,7 @@ export const CASES: Project[] = [
     ],
     links: [
       {
-        label: 'SmokeTrees case study: brand validation',
+        label: 'Smoketrees case study: brand validation',
         href: 'https://smoketrees.in/work/earnest-validation',
       },
     ],
@@ -166,11 +160,71 @@ export const CASES: Project[] = [
     },
   },
   {
+    slug: 'fomofy',
+    title: 'Fomofy',
+    line: 'A fashion app where every swipe teaches the feed what to show next.',
+    period: '2025 to now',
+    role: 'Led the backend and the Smoketrees team that built it',
+    visibility: 'private',
+    stack: ['TypeScript', 'Express', 'PostgreSQL', 'Redis', 'Flutter'],
+    links: [
+      { label: 'myfomo.in', href: 'https://myfomo.in/' },
+      {
+        label: 'Smoketrees case study',
+        href: 'https://smoketrees.in/work/fomofy-app',
+      },
+    ],
+    facts: [
+      {
+        value: 'Live',
+        label: 'on iOS and Android, built for Kreative Motion Ventures',
+      },
+      {
+        value: '6',
+        label:
+          'style signals behind each feed: trends, size, body type, comfort, occasion, skin tone',
+      },
+      {
+        value: 'Fewer',
+        label: 'colour-related returns, with add-to-cart conversion up',
+      },
+    ],
+    artifact: 'swipe',
+    summary:
+      'Fomofy replaces the endless product grid with a feed you swipe through one piece at a time. We built it for Kreative Motion Ventures: a feed that learns from every swipe, colour matching against skin tone, virtual try-on, and the orders, shipping, and brand payouts underneath.',
+    sections: [
+      {
+        heading: 'What it is',
+        body: [
+          'Fomofy is a fashion shopping app for iOS and Android, built by our team for Kreative Motion Ventures. Generic feeds ignored size, body type, and taste, so discovery felt like noise. Fomofy builds the feed from each shopper’s own signals instead, and shows curated homegrown labels one piece at a time. Keep it or pass.',
+        ],
+      },
+      {
+        heading: 'Every swipe is a signal',
+        body: [
+          'The feed learns from what you keep and what you pass. That only works if every product is described the same way the shopper is, so each piece carries its fit, fabric, colour family, and occasion, and the ranking compares like with like.',
+        ],
+      },
+      {
+        heading: 'Colour and fit',
+        body: [
+          'Skin-tone matching detects tone and undertone, maps it to a palette, and flags which colours complement or clash, which powers a “best for you” filter. Virtual try-on overlays a garment on a photo the shopper uploads. Both went after the most common reason for a return.',
+        ],
+      },
+      {
+        heading: 'The commerce underneath',
+        body: [
+          'Brands bring their catalogues in through Shopify. Orders, shipping across several couriers, returns, and brand payouts each sit behind a single interface, so adding a courier or a payment rule does not mean touching order code.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'backend-kit',
     title: 'The backend kit',
     line: 'Open-source packages that make the boring decisions once, for developers and for coding agents.',
     period: '2020 to now',
-    role: 'Maintained with the SmokeTrees team',
+    role: 'Maintained with the Smoketrees team',
     visibility: 'open',
     stack: ['TypeScript', 'Express', 'TypeORM', 'PostgreSQL', 'Inversify'],
     links: [
@@ -205,7 +259,7 @@ export const CASES: Project[] = [
     ],
     artifact: 'layers',
     summary:
-      'Every new backend used to start with the same arguments. Now it starts from a template stacked on two packages we maintain. Fomofy is built on it, and so are most of our client services. It also turned out to be why coding agents write code in our repos that needs no second pass.',
+      'Every new backend used to start with the same arguments. Now it starts from a template stacked on two packages we maintain. Fomofy is built on it, and so are most of our client services. It also turned out to be why code that agents write in our repos rarely needs a second pass.',
     sections: [
       {
         heading: 'The base classes do the boring part',
@@ -230,7 +284,7 @@ export const CASES: Project[] = [
       {
         heading: 'Still moving',
         body: [
-          'This year we added a Valkey service and opened an access-control module, and started folding the pieces into a monorepo. The Next.js frontend template does the same job for client frontends.',
+          'In 2026 we added a Valkey service and opened an access-control module, and started folding the pieces into a monorepo. The Next.js frontend template does the same job for client frontends.',
         ],
       },
     ],
@@ -238,60 +292,6 @@ export const CASES: Project[] = [
       label: 'Read why we built it for developers and agents',
       to: '/blog/backend-template-for-developers-and-ai-agents',
     },
-  },
-  {
-    slug: 'reconciliation',
-    title: 'Reconciliation',
-    line: 'Systems that make every source agree about the same stock and the same money.',
-    period: '2024 to now',
-    role: 'Architecture, with the SmokeTrees team',
-    visibility: 'private',
-    stack: ['Go', 'TypeScript', 'PostgreSQL'],
-    links: [
-      {
-        label: 'SmokeTrees case study: reconciliation',
-        href: 'https://smoketrees.in/work/primarc-reconciliation',
-      },
-      {
-        label: 'SmokeTrees case study: commissions',
-        href: 'https://smoketrees.in/work/primarc-commission',
-      },
-    ],
-    facts: [
-      {
-        value: '3 wk → 20 min',
-        label: 'to reconcile stock across every platform',
-      },
-      {
-        value: '1,00,000+',
-        label: 'units reconciled each week without manual work',
-      },
-      { value: '67%', label: 'less manual finance effort on commission runs' },
-    ],
-    artifact: 'ledger',
-    summary:
-      'A marketplace business ran its stock across five systems that never agreed, and its money across exports with different columns and different ideas of the truth. Reconciling by hand took weeks every month. We built systems that read every source, match them, and leave a person only the rows that disagree.',
-    sections: [
-      {
-        heading: 'Five systems, five truths',
-        body: [
-          'Stock lived in an ERP, an order management system, Amazon, Flipkart, and dark stores. Money lived in storefront, payment gateway, courier, and warehouse exports. Each had its own version of events, and the result was overselling, stockouts, and a finance team that spent its month lining up spreadsheets.',
-        ],
-      },
-      {
-        heading: 'Formats as data, not code',
-        body: [
-          'The readers for each source sit on file and column configurations stored as data. When a provider renames a column or ships a new export format, the fix is a config change, not a deploy. Retention filters by month and year keep the working set small enough to search and sort quickly.',
-        ],
-      },
-      {
-        heading: 'Leave people the exceptions',
-        body: [
-          'Matching is the easy part. The design work is in what happens to the rows that do not match: they get flagged with the reason, the moment they appear, so finance starts from the problem instead of from the spreadsheet.',
-          'Reconciliation went from three weeks to twenty minutes, across more than 1,00,000 units a week. On the commission side, refunds adjust payouts automatically with a full audit trail, and manual finance effort dropped by 67 percent while volume grew tenfold.',
-        ],
-      },
-    ],
   },
 ]
 
@@ -316,7 +316,7 @@ export const ENTRIES: Entry[] = [
   },
   {
     title: 'Property buying estimates',
-    line: 'Data-backed property buying decisions. A call that took three hours by hand now takes five minutes.',
+    line: 'Data-backed property buying decisions. An estimate that took two hours by hand now takes about two minutes.',
     period: '2025',
     visibility: 'private',
     stack: ['TypeScript', 'PostgreSQL'],
@@ -324,7 +324,7 @@ export const ENTRIES: Entry[] = [
   },
   {
     title: 'Support chatbots',
-    line: 'Answer from a client’s own documents, stay inside defined limits, and hand off to a person when they cannot help.',
+    line: 'They answer from a client’s own documents, stay inside defined limits, and hand off to a person when they cannot help.',
     period: '2024 to now',
     visibility: 'private',
     stack: ['TypeScript', 'LangChain'],
@@ -352,7 +352,7 @@ export const ENTRIES: Entry[] = [
     href: 'https://github.com/smoke-trees/next-FE-template',
   },
   {
-    title: 'SmokeTrees website',
+    title: 'Smoketrees website',
     line: 'We rebuilt the company site in 2022.',
     period: '2022',
     visibility: 'open',

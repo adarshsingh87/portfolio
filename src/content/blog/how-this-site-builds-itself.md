@@ -86,7 +86,7 @@ Without those lines, `public/blog` would fill up with images for posts that no l
 
 A fully generated file would mean writing my bio in a template string inside a build script. A fully hand-written one would go stale the first time I forgot to add a post. So the script gets one section and I keep the rest.
 
-There's also an `AGENTS.md` at the site root, written entirely by hand. It uses the same format we put in every SmokeTrees service repo, except this one is for agents reading the site instead of agents writing code in it. Its rules include "credit the team" and "do not invent client detail". I wrote about why [agents need those rules spelled out](/blog/backend-template-for-developers-and-ai-agents) when we built our backend template.
+There's also an `AGENTS.md` at the site root, written entirely by hand. It uses the same format we put in every Smoketrees service repo, except this one is for agents reading the site instead of agents writing code in it. Its rules include "credit the team" and "do not invent client detail". I wrote about why [agents need those rules spelled out](/blog/backend-template-for-developers-and-ai-agents) when we built our backend template.
 
 ## The data is a snapshot, not a fetch
 

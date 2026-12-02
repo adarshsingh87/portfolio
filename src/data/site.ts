@@ -1,6 +1,6 @@
 export const SITE = {
   name: 'Adarsh Singh',
-  title: 'Adarsh Singh, CTO at SmokeTrees Digital',
+  title: 'Adarsh Singh, CTO at Smoketrees Digital',
   domain: 'https://adarshsingh87.com',
   email: 'me@adarshsingh87.com',
   github: 'https://github.com/adarshsingh87',
@@ -8,12 +8,12 @@ export const SITE = {
   linkedin: 'https://www.linkedin.com/in/adarshsingh87/',
   twitter: 'https://x.com/adarshsingh87',
   twitterHandle: '@adarshsingh87',
-  company: 'SmokeTrees Digital',
+  company: 'Smoketrees Digital',
   companyUrl: 'https://smoketrees.in/',
   education: 'Computer Science, VIT Vellore',
   // Kept under 160 characters so search results show all of it.
   description:
-    'Adarsh Singh is CTO at SmokeTrees Digital, where his team builds backends for a fashion app, ONDC integrations, reconciliation, and open-source templates.',
+    'Adarsh Singh is CTO at Smoketrees Digital. His team builds reconciliation systems, ONDC integrations, a fashion app’s backend, and open-source templates.',
 } as const
 
 export const NAV = [

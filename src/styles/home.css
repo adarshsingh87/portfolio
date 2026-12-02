@@ -29,8 +29,9 @@
 }
 
 .hero-title {
-  /* On short screens the headline gives way before the lede does. */
-  font-size: min(var(--step-5), 27svh);
+  /* Sized so the longer line, about 8.1em wide, fits the wrap on one line.
+     On short screens the headline gives way before the lede does. */
+  font-size: min(clamp(3.4rem, 11vw, 11.5rem), 27svh);
   font-weight: 250;
   letter-spacing: -0.045em;
   margin-left: -0.04em;
@@ -144,7 +145,15 @@
     align-self: end;
   }
   .hero-title {
-    font-size: clamp(3.1rem, 15.5vw, 6rem);
+    font-size: clamp(2.6rem, 13.5vw, 6rem);
+  }
+  /* Two lines this long do not fit a phone. The lines run on instead and
+     wrap as three, and each signal layer needs the space the core has. */
+  .hero-title .reg-line {
+    display: inline;
+  }
+  .hero-title .reg-layer .reg-line + .reg-line::before {
+    content: ' ' attr(data-text);
   }
 }
 

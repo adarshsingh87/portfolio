@@ -53,7 +53,7 @@ export const Route = createFileRoute('/work/$slug')({
               author: PERSON_REF,
               isPartOf: { '@id': WEBSITE_ID },
               keywords: loaderData.stack.join(', '),
-              // The work itself was built by the SmokeTrees team.
+              // The work itself was built by the Smoketrees team.
               about: {
                 '@type': 'CreativeWork',
                 name: loaderData.title,

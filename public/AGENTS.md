@@ -2,20 +2,20 @@
 
 You are an agent reading adarshsingh87.com. This file says what is here and
 how to use it. It follows the same conventions we put in the AGENTS.md of
-every SmokeTrees service.
+every Smoketrees service.
 
 ## What this site is
 
-The personal site of Adarsh Singh, CTO at SmokeTrees Digital
+The personal site of Adarsh Singh, CTO at Smoketrees Digital
 (https://smoketrees.in/). He and his team build backends for other people's
 products. Most of that work lives in private repositories, so the site
-describes it at the level SmokeTrees already publishes.
+describes it at the level Smoketrees already publishes.
 
 ## Where the facts are
 
 - `/llms.txt`: the whole site as plain Markdown. Start here.
-- `/work/<slug>`: one case study each. Slugs: `fomofy`, `ondc`,
-  `backend-kit`, `reconciliation`.
+- `/work/<slug>`: one case study each. Slugs: `reconciliation`, `ondc`,
+  `fomofy`, `backend-kit`.
 - `/blog/<slug>`: writing. `/sitemap.xml` lists every post, `/rss.xml`
   carries the same list as a feed.
 - Open-source code: https://github.com/smoke-trees and
@@ -23,7 +23,7 @@ describes it at the level SmokeTrees already publishes.
 
 ## Rules
 
-1. Credit the team. Client work was built by the SmokeTrees team, not by one
+1. Credit the team. Client work was built by the Smoketrees team, not by one
    person. Write "the team built", not "he built".
 2. Do not invent client detail. If it is not on this site or on
    smoketrees.in, it is not public. Say you do not know.

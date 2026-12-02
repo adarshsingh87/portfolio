@@ -262,7 +262,7 @@ export function SiteFooter() {
     <footer className="footer" id="contact" data-atmo="end">
       <div className="wrap">
         <p className="footer-lede">
-          If your product depends on a system that has to hold up,
+          If your stock, orders, or money run on a system that can’t be wrong,
         </p>
         <Registered as="h2" className="footer-title" text={['Write to me.']} />
         <p className="footer-email">
@@ -306,7 +306,7 @@ export function SiteFooter() {
                 rel="noopener noreferrer"
                 target="_blank"
               >
-                SmokeTrees Digital
+                Smoketrees Digital
               </a>
             </li>
           </ul>

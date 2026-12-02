@@ -7,7 +7,7 @@ tags: [backend, testing, systems]
 
 Here is a bug that no test suite will ever catch. A shopper picks a gift card, chooses a denomination, pays, and the order fails. Nothing threw. Every test is green. The code did exactly what it was told. The problem is that somebody, weeks earlier, mapped that denomination to a product code the provider had since retired, and nobody noticed until a customer did.
 
-We built a fix for this class of bug for a fintech client that runs more than 1,000 gift card brands. The SmokeTrees [case study](https://smoketrees.in/work/earnest-validation) has the short version. This is the longer one, because I think the lesson travels well beyond gift cards.
+We built a fix for this class of bug for a fintech client that runs more than 1,000 gift card brands. The Smoketrees [case study](https://smoketrees.in/work/earnest-validation) has the short version. This is the longer one, because I think the lesson travels well beyond gift cards.
 
 ## Config behaves like code and gets treated like data
 

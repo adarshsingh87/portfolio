@@ -102,9 +102,9 @@ await Promise.all([
   sharp(
     Buffer.from(
       card({
-        title: 'Making every system agree.',
-        lines: ['Making every', 'system agree.'],
-        foot: 'CTO, SmokeTrees Digital. adarshsingh87.com',
+        title: 'The systems that can’t be wrong.',
+        lines: ['The systems that', 'can’t be wrong.'],
+        foot: 'CTO, Smoketrees Digital. adarshsingh87.com',
       }),
     ),
   )

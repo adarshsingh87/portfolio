@@ -86,7 +86,7 @@ export function PrintSheet() {
           </div>
         </header>
 
-        <p className="proof-title">Making every system agree.</p>
+        <p className="proof-title">The systems that can’t be wrong.</p>
         <p className="proof-lede">{SITE.description}</p>
 
         <ol className="proof-cases">

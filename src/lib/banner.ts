@@ -1,6 +1,6 @@
 // A note for anyone who opens DevTools.
 export function printBanner() {
-  const dots = '%c●%c●%c●%c  Making every system agree.'
+  const dots = '%c●%c●%c●%c  The systems that can’t be wrong.'
   console.info(
     dots,
     'color:#ff3b30;font-size:18px',

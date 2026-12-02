@@ -40,7 +40,7 @@ export function Stage({ project }: { project: Project }) {
       <ArtifactView kind={project.artifact} />
       <figcaption className="stage-note">
         {project.visibility === 'private' ? (
-          <>The code is private. This is a working sketch of the idea.</>
+          <>A working sketch of the idea, not the production code.</>
         ) : (
           <>
             The code is public:{' '}

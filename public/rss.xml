@@ -40,14 +40,14 @@
       <link>https://adarshsingh87.com/blog/api-vs-protocol-ondc</link>
       <guid isPermaLink="true">https://adarshsingh87.com/blog/api-vs-protocol-ondc</guid>
       <pubDate>Tue, 15 Sep 2026 00:00:00 GMT</pubDate>
-      <description>No central author, callbacks instead of responses, defensive parsing — what changes when you integrate with a shared agreement instead of a service.</description>
+      <description>No central author, callbacks instead of responses, defensive parsing. What changes when you integrate with a shared agreement instead of a service.</description>
     </item>
     <item>
       <title>Async context as a mental model, not just a library</title>
       <link>https://adarshsingh87.com/blog/async-context-mental-model</link>
       <guid isPermaLink="true">https://adarshsingh87.com/blog/async-context-mental-model</guid>
       <pubDate>Thu, 10 Sep 2026 00:00:00 GMT</pubDate>
-      <description>AsyncLocalStorage is really about how a value survives async boundaries — plus the rule for when context helps and when it hides real dependencies.</description>
+      <description>AsyncLocalStorage is about how a value survives async boundaries. Plus the rule for when context helps and when it hides real dependencies.</description>
     </item>
   </channel>
 </rss>

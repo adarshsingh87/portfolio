@@ -8,7 +8,7 @@ export const BLOG_ID = `${SITE.domain}/blog#blog`
 
 export const DEFAULT_IMAGE = `${SITE.domain}/og.png`
 export const DEFAULT_IMAGE_ALT =
-  'Making every system agree. Three coloured lights overlap into white over the name of Adarsh Singh, CTO at SmokeTrees Digital'
+  'The systems that can’t be wrong. Three coloured lights overlap into white over the name of Adarsh Singh, CTO at Smoketrees Digital'
 
 const TRAILING_SLASH_RE = /\/$/
 

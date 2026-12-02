@@ -7,7 +7,7 @@ tags: [ai, agents, tooling]
 
 Ask five developers what Claude Code is and you'll get five answers. A model. An agent. A CLI. A VS Code extension. The thing that edits my files. Each answer is partly right, and the mix-up costs people time. They switch editors to fix a problem that lives in their tool setup, or blame the model for a mistake the harness made before the model ever saw the task.
 
-We use coding agents every day at SmokeTrees. These are the four words I wish someone had pinned down for me earlier, and how much attention each one deserves.
+We use coding agents every day at Smoketrees. These are the four words I wish someone had pinned down for me earlier, and how much attention each one deserves.
 
 ## The model can't do anything
 

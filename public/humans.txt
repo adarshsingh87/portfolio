@@ -1,14 +1,14 @@
 /* TEAM */
 
   Adarsh Singh
-  CTO, SmokeTrees Digital
+  CTO, Smoketrees Digital
   Site: https://adarshsingh87.com
   Contact: me@adarshsingh87.com
   GitHub: adarshsingh87
 
 /* THANKS */
 
-  The SmokeTrees team, who built the work this site describes.
+  The Smoketrees team, who built the work this site describes.
   https://smoketrees.in/
 
 /* SITE */

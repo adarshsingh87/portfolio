@@ -1,10 +1,11 @@
-# Adarsh Singh, CTO at SmokeTrees Digital
+# Adarsh Singh, CTO at Smoketrees Digital
 
-> Adarsh Singh is CTO at SmokeTrees Digital, a software studio in Bengaluru.
-> He and his team build backends for other people's products: a swipe-driven
-> fashion app, ONDC protocol integrations, reconciliation systems, and the
-> open-source templates every new service starts from. Most of the work lives
-> in private repositories. Contact: me@adarshsingh87.com.
+> Adarsh Singh is CTO at Smoketrees Digital, a software studio in Bengaluru.
+> He makes the architecture calls and still writes code about half the week.
+> He and his team build backends for other people's products: reconciliation
+> systems, ONDC protocol integrations, a swipe-driven fashion app, and the
+> open-source templates every new service starts from. Most of the code is
+> private. Contact: me@adarshsingh87.com.
 
 ## Key pages
 
@@ -14,15 +15,15 @@
 
 ## Case studies
 
-- [Fomofy](https://adarshsingh87.com/work/fomofy): a fashion app for Kreative Motion Ventures, live on iOS and Android. A swipe feed built from each shopper's style signals, skin-tone colour matching, virtual try-on, and the commerce underneath.
-- [ONDC integrations](https://adarshsingh87.com/work/ondc): gift card buyer and seller integrations and a B2B retail seller on India's open commerce network, plus a validator that checks 1,000+ gift-card brands in about 30 minutes.
-- [The backend kit](https://adarshsingh87.com/work/backend-kit): open-source TypeScript template (node-template-ts) on top of postgres-backend and smoke-context, with AGENTS.md conventions for coding agents. [GitHub](https://github.com/smoke-trees/node-template-ts)
 - [Reconciliation](https://adarshsingh87.com/work/reconciliation): stock and money reconciled across ERP, OMS, marketplaces, payments, couriers, and warehouses. 3 weeks to 20 minutes, 1,00,000+ units a week, 67% less manual finance effort on commissions.
+- [ONDC integrations](https://adarshsingh87.com/work/ondc): gift card buyer and seller integrations and a B2B retail seller on India's open commerce network, plus a validator that checks 1,000+ gift-card brands in about 30 minutes.
+- [Fomofy](https://adarshsingh87.com/work/fomofy): a fashion app for Kreative Motion Ventures, live on iOS and Android. A swipe feed built from each shopper's style signals, skin-tone colour matching, virtual try-on, and the commerce underneath.
+- [The backend kit](https://adarshsingh87.com/work/backend-kit): open-source TypeScript template (node-template-ts) on top of postgres-backend and smoke-context, with AGENTS.md conventions for coding agents. [GitHub](https://github.com/smoke-trees/node-template-ts)
 
 ## Also
 
 - Event ticketing with wallet passes: gate entry 50%+ faster
-- Property buying estimates: 3 hours to 5 minutes
+- Property buying estimates: 2 hours to about 2 minutes
 - Support chatbots over client documents with human handoff (TypeScript, LangChain)
 - Shopify connectors for orders, inventory, and catalogue sync
 - Business software: LMS, CRM, employee rewards
@@ -34,15 +35,15 @@
 - [Agent, harness, interface, tools: what each one is and how much to care](https://adarshsingh87.com/blog/agent-harness-interface-tools): An agent is a model running tools in a loop. The harness runs that loop, the interface is where you watch it. Which layer actually decides the quality.
 - [Configuration is code that nobody tests](https://adarshsingh87.com/blog/configuration-is-code-nobody-tests): 1,000+ gift card brands took 30 minutes each to check by hand. A validator now checks all of them in about 30 minutes. Why config needs scheduled tests.
 - [Why we built a backend template for developers and AI agents](https://adarshsingh87.com/blog/backend-template-for-developers-and-ai-agents): A TypeScript starter that fixes the backend decisions once, so developers and coding agents can spend their time on business logic instead of conventions.
-- [What building on ONDC taught me about the difference between an API and a protocol](https://adarshsingh87.com/blog/api-vs-protocol-ondc): No central author, callbacks instead of responses, defensive parsing — what changes when you integrate with a shared agreement instead of a service.
-- [Async context as a mental model, not just a library](https://adarshsingh87.com/blog/async-context-mental-model): AsyncLocalStorage is really about how a value survives async boundaries — plus the rule for when context helps and when it hides real dependencies.
+- [What building on ONDC taught me about the difference between an API and a protocol](https://adarshsingh87.com/blog/api-vs-protocol-ondc): No central author, callbacks instead of responses, defensive parsing. What changes when you integrate with a shared agreement instead of a service.
+- [Async context as a mental model, not just a library](https://adarshsingh87.com/blog/async-context-mental-model): AsyncLocalStorage is about how a value survives async boundaries. Plus the rule for when context helps and when it hides real dependencies.
 
 ## Elsewhere
 
 - GitHub: [adarshsingh87](https://github.com/adarshsingh87)
 - LinkedIn: [adarshsingh87](https://www.linkedin.com/in/adarshsingh87/)
 - X: [adarshsingh87](https://x.com/adarshsingh87)
-- Company: [SmokeTrees Digital](https://smoketrees.in/)
+- Company: [Smoketrees Digital](https://smoketrees.in/)
 - Email: me@adarshsingh87.com
 - Feed: [RSS](https://adarshsingh87.com/rss.xml)
 - Notes for agents: [AGENTS.md](https://adarshsingh87.com/AGENTS.md)

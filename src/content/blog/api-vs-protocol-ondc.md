@@ -1,6 +1,6 @@
 ---
 title: 'What building on ONDC taught me about the difference between an API and a protocol'
-description: 'No central author, callbacks instead of responses, defensive parsing — what changes when you integrate with a shared agreement instead of a service.'
+description: 'No central author, callbacks instead of responses, defensive parsing. What changes when you integrate with a shared agreement instead of a service.'
 date: 2026-09-15
 tags: [ondc, systems, backend]
 ---
@@ -25,7 +25,7 @@ That changes what "the integration is broken" means. It's rarely a stack trace. 
 
 Working against one company's API, you can mostly trust the schema. The team that wrote the docs also wrote the validation, so the two tend to agree. On a protocol implemented by dozens of independent parties, that assumption is dangerous. Some participant somewhere will send you a field that's technically present but semantically empty, or omit something the spec calls mandatory, because their implementation shipped before that part of the spec was locked, or was just built by a team reading the same wall of text a little differently than you did.
 
-The only sane response is defensive parsing everywhere and logging the raw payload before you touch it. Not your parsed model of what arrived. The literal bytes. When something breaks three integrations away from where you're standing, the raw payload is the only evidence that actually tells you the truth.
+The only sane response is defensive parsing everywhere and logging the raw payload before you touch it. Not your parsed model of what arrived. The literal bytes. When something breaks three integrations away from where you're standing, the raw payload is the only evidence that tells you the truth.
 
 ## One transaction ID, five services, zero shared logs
 
@@ -35,12 +35,12 @@ That's where the protocol problem and the microservice problem started to look l
 
 ## What this changes about how you build
 
-Once that clicked, a few things followed naturally:
+Once that clicked, a few things followed.
 
 I stopped writing code that assumes success on the happy path and started writing code that assumes the network is a little bit hostile by default, not because anyone's acting in bad faith, but because independent implementations drift.
 
 I got a lot more serious about idempotency. If a callback can arrive twice, or late, or out of order, your system has to be able to shrug that off instead of quietly double-processing an order.
 
-And I started reading specs differently. Not "what does this field mean" but "what happens to my system if every participant on the network interprets this field slightly differently." That second question is the one that actually matters when you don't control the other side.
+And I started reading specs differently. Not "what does this field mean" but "what happens to my system if every participant on the network interprets this field slightly differently." That second question is the one that matters when you don't control the other side.
 
 The interesting part is that this isn't unique to ONDC. Any time you're building against a specification instead of a service, whether it's SMTP, webhooks, or some other open standard, you inherit the same problem: you're not integrating with a product, you're integrating with everyone's best guess at a shared agreement. The scale is 3Cr+ transactions and 1M+ users a day moving through that agreement on ONDC. Treat it like an API and it'll work right up until it doesn't. Treat it like a protocol and you build the paranoia in from day one instead of learning it the hard way.
