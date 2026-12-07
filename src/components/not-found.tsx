@@ -1,10 +1,11 @@
 import { useEffect } from 'react'
 import { Link } from '@tanstack/react-router'
 import { Registered } from './registered'
+import { pageTitle } from '../lib/seo'
 
 export function NotFoundPage() {
   useEffect(() => {
-    document.title = 'Not found, Adarsh Singh'
+    document.title = pageTitle('Not found')
   }, [])
 
   return (

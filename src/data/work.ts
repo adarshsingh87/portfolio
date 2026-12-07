@@ -16,6 +16,9 @@ export type Project = {
   title: string
   line: string
   period: string
+  // Last time the case study's copy changed (YYYY-MM-DD). Feeds the sitemap's
+  // lastmod and the Article's dateModified, so bump it when you edit the copy.
+  updated: string
   role: string
   visibility: Visibility
   stack: string[]
@@ -34,6 +37,7 @@ export const CASES: Project[] = [
     title: 'Reconciliation',
     line: 'Systems that make every source agree about the same stock and the same money.',
     period: '2024 to now',
+    updated: '2026-12-02',
     role: 'Set the architecture, built with the Smoketrees team',
     visibility: 'private',
     stack: ['Go', 'TypeScript', 'PostgreSQL'],
@@ -88,6 +92,7 @@ export const CASES: Project[] = [
     title: 'ONDC integrations',
     line: 'Gift cards and B2B retail on India’s open commerce network, from both sides of the protocol.',
     period: '2023 to now',
+    updated: '2026-12-02',
     role: 'Set the architecture and built the integrations with the Smoketrees team',
     visibility: 'private',
     stack: [
@@ -164,6 +169,7 @@ export const CASES: Project[] = [
     title: 'Fomofy',
     line: 'A fashion app where every swipe teaches the feed what to show next.',
     period: '2025 to now',
+    updated: '2026-12-02',
     role: 'Led the backend and the Smoketrees team that built it',
     visibility: 'private',
     stack: ['TypeScript', 'Express', 'PostgreSQL', 'Redis', 'Flutter'],
@@ -224,6 +230,7 @@ export const CASES: Project[] = [
     title: 'The backend kit',
     line: 'Open-source packages that make the boring decisions once, for developers and for coding agents.',
     period: '2020 to now',
+    updated: '2026-12-02',
     role: 'Maintained with the Smoketrees team',
     visibility: 'open',
     stack: ['TypeScript', 'Express', 'TypeORM', 'PostgreSQL', 'Inversify'],

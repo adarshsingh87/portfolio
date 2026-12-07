@@ -17,6 +17,7 @@ import {
   breadcrumbs,
   jsonLd,
   pageMeta,
+  pageTitle,
 } from '../../lib/seo'
 
 export const Route = createFileRoute('/work/$slug')({
@@ -27,7 +28,7 @@ export const Route = createFileRoute('/work/$slug')({
   },
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [] }
-    const title = `${loaderData.title}, ${SITE.name}`
+    const title = pageTitle(loaderData.title)
     const path = `/work/${loaderData.slug}`
     const image = `${SITE.domain}/work/${loaderData.slug}.png`
     return {
@@ -49,6 +50,7 @@ export const Route = createFileRoute('/work/$slug')({
               url: absoluteUrl(path),
               mainEntityOfPage: absoluteUrl(path),
               image,
+              dateModified: loaderData.updated,
               inLanguage: 'en',
               author: PERSON_REF,
               isPartOf: { '@id': WEBSITE_ID },

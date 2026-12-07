@@ -10,6 +10,21 @@ export const DEFAULT_IMAGE = `${SITE.domain}/og.png`
 export const DEFAULT_IMAGE_ALT =
   'The systems that can’t be wrong. Three coloured lights overlap into white over the name of Adarsh Singh, CTO at Smoketrees Digital'
 
+// Square headshot for the Person entity. Search engines read it from the
+// JSON-LD; the page itself doesn't show it.
+export const PERSON_IMAGE = {
+  '@type': 'ImageObject',
+  url: `${SITE.domain}/adarsh-singh.jpg`,
+  width: 400,
+  height: 400,
+  caption: SITE.title,
+}
+
+// Every page title ends with the name, after a pipe.
+export function pageTitle(name: string): string {
+  return `${name} | ${SITE.name}`
+}
+
 const TRAILING_SLASH_RE = /\/$/
 
 export function absoluteUrl(path: string): string {

@@ -5,6 +5,7 @@ export type BlogPost = {
   title: string
   description: string
   date: string
+  updated?: string
   slug: string
   tags: string[]
   draft?: boolean

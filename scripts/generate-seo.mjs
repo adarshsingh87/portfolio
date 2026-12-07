@@ -51,6 +51,7 @@ function getInternalPosts() {
       title: data.title,
       description: data.description ?? '',
       date: data.date ?? '',
+      updated: data.updated ?? '',
       slug,
     })
   }
@@ -84,17 +85,29 @@ function getExternalPosts() {
   }
 }
 
-// Case study slugs, read from the CASES array in src/data/work.ts.
-function getCaseSlugs() {
+// Case studies ({ slug, updated }), read from the CASES array in
+// src/data/work.ts. Each case's `updated` is looked for only between its own
+// slug and the next one, so a case without it never borrows a neighbour's.
+function getCases() {
   try {
     const src = readFileSync(WORK_TS, 'utf8')
     const start = src.indexOf('export const CASES')
     const end = src.indexOf('export const ENTRIES')
     const block = src.slice(start, end === -1 ? undefined : end)
-    return [...block.matchAll(/^\s{4}slug: '([^']+)'/gm)].map((m) => m[1])
+    const slugs = [...block.matchAll(/^\s{4}slug: '([^']+)'/gm)]
+    return slugs.map((m, i) => {
+      const body = block.slice(m.index, slugs[i + 1]?.index)
+      const updated = body.match(/^\s{4}updated: '([^']+)'/m)?.[1] ?? ''
+      return { slug: m[1], updated }
+    })
   } catch {
     return []
   }
+}
+
+// The newest of a list of YYYY-MM-DD strings, or undefined if there are none.
+function newest(dates) {
+  return dates.filter(Boolean).sort().at(-1)
 }
 
 function escapeXml(s) {
@@ -107,27 +120,40 @@ function escapeXml(s) {
 }
 
 function buildSitemap(posts, cases) {
-  // Posts are newest first, so the latest one dates the pages that list it.
-  const latest = posts[0]?.date || undefined
+  const postDate = (p) => p.updated || p.date
+  // A listing page changed when the newest thing it lists changed.
+  const latestPost = newest(posts.map(postDate))
+  const latestCase = newest(cases.map((c) => c.updated))
   const urls = [
-    { loc: `${SITE}/`, changefreq: 'weekly', priority: '1.0', lastmod: latest },
-    { loc: `${SITE}/work`, changefreq: 'monthly', priority: '0.8' },
-    ...cases.map((slug) => ({
-      loc: `${SITE}/work/${slug}`,
+    {
+      loc: `${SITE}/`,
+      changefreq: 'weekly',
+      priority: '1.0',
+      lastmod: newest([latestPost, latestCase]),
+    },
+    {
+      loc: `${SITE}/work`,
       changefreq: 'monthly',
       priority: '0.8',
+      lastmod: latestCase,
+    },
+    ...cases.map((c) => ({
+      loc: `${SITE}/work/${c.slug}`,
+      changefreq: 'monthly',
+      priority: '0.8',
+      lastmod: c.updated || undefined,
     })),
     {
       loc: `${SITE}/blog`,
       changefreq: 'weekly',
       priority: '0.7',
-      lastmod: latest,
+      lastmod: latestPost,
     },
     ...posts.map((p) => ({
       loc: `${SITE}/blog/${p.slug}`,
       changefreq: 'monthly',
       priority: '0.6',
-      lastmod: p.date || undefined,
+      lastmod: postDate(p) || undefined,
     })),
   ]
   const lines = [
@@ -223,7 +249,7 @@ function updateLlmsTxt(internal, external) {
 const internal = getInternalPosts()
 const external = getExternalPosts()
 
-const cases = getCaseSlugs()
+const cases = getCases()
 
 writeFileSync(SITEMAP_PATH, buildSitemap(internal, cases))
 writeFileSync(LLMS_PATH, updateLlmsTxt(internal, external))

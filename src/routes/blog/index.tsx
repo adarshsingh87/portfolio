@@ -9,6 +9,7 @@ import {
   absoluteUrl,
   jsonLd,
   pageMeta,
+  pageTitle,
 } from '../../lib/seo'
 
 const BLOG_DESCRIPTION =
@@ -22,7 +23,7 @@ export const Route = createFileRoute('/blog/')({
   loader: () => fetchEntries({ data: undefined }),
   head: ({ loaderData }) => ({
     meta: pageMeta({
-      title: `Writing, ${SITE.name}`,
+      title: pageTitle('Writing'),
       description: BLOG_DESCRIPTION,
       path: '/blog',
       image: BLOG_PREVIEW_IMAGE,

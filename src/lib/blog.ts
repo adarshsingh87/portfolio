@@ -71,6 +71,8 @@ type PostMeta = {
   title: string
   description: string
   date: string
+  // Set in frontmatter when a published post is edited (YYYY-MM-DD).
+  updated?: string
   slug: string
   tags: string[]
   draft: boolean
@@ -93,6 +95,7 @@ function readAllMeta(includeDrafts = false): PostMeta[] {
       title: data.title,
       description: data.description || '',
       date: data.date || '',
+      updated: data.updated || undefined,
       slug,
       tags: parseList(data.tags),
       draft,
@@ -129,6 +132,7 @@ async function render(meta: PostMeta): Promise<BlogPost> {
     title: meta.title,
     description: meta.description,
     date: meta.date,
+    updated: meta.updated,
     slug: meta.slug,
     tags: meta.tags,
     draft: meta.draft,

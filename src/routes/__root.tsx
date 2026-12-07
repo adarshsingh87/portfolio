@@ -16,10 +16,12 @@ import { defaultAtmosphere } from '../lib/atmosphere'
 import { RESTORE_SCRIPT } from '../lib/wallpaper'
 import {
   PERSON_ID,
+  PERSON_IMAGE,
   WEBSITE_ID,
   absoluteUrl,
   jsonLd,
   pageMeta,
+  pageTitle,
 } from '../lib/seo'
 
 // For whoever opens view-source.
@@ -56,7 +58,7 @@ export const Route = createRootRoute({
         { name: 'twitter:creator', content: SITE.twitterHandle },
         // Defaults. Every route overrides the whole set with its own.
         ...pageMeta({
-          title: missing ? `Not found, ${SITE.name}` : SITE.title,
+          title: missing ? pageTitle('Not found') : SITE.title,
           description: SITE.description,
           path: '/',
         }),
@@ -113,9 +115,17 @@ export const Route = createRootRoute({
               '@type': 'Person',
               '@id': PERSON_ID,
               name: SITE.name,
+              givenName: 'Adarsh',
+              familyName: 'Singh',
+              alternateName: SITE.githubHandle,
               url: absoluteUrl('/'),
+              image: PERSON_IMAGE,
               description: SITE.description,
               jobTitle: 'CTO',
+              workLocation: {
+                '@type': 'Place',
+                name: 'Bengaluru, India',
+              },
               worksFor: {
                 '@type': 'Organization',
                 name: SITE.company,

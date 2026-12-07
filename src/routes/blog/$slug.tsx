@@ -15,6 +15,7 @@ import {
   breadcrumbs,
   jsonLd,
   pageMeta,
+  pageTitle,
 } from '../../lib/seo'
 
 export const Route = createFileRoute('/blog/$slug')({
@@ -40,7 +41,7 @@ export const Route = createFileRoute('/blog/$slug')({
     return {
       meta: [
         ...pageMeta({
-          title: `${loaderData.title} | ${SITE.name}`,
+          title: pageTitle(loaderData.title),
           shareTitle: loaderData.title,
           description: loaderData.description,
           path,
@@ -54,6 +55,10 @@ export const Route = createFileRoute('/blog/$slug')({
           content: loaderData.draft ? 'noindex, nofollow' : 'index, follow',
         },
         { property: 'article:published_time', content: loaderData.date },
+        {
+          property: 'article:modified_time',
+          content: loaderData.updated ?? loaderData.date,
+        },
         { property: 'article:author', content: SITE.name },
       ],
       scripts: [
@@ -64,7 +69,7 @@ export const Route = createFileRoute('/blog/$slug')({
               headline: loaderData.title,
               description: loaderData.description,
               datePublished: loaderData.date,
-              dateModified: loaderData.date,
+              dateModified: loaderData.updated ?? loaderData.date,
               image: postPreviewImage,
               inLanguage: 'en',
               author: PERSON_REF,

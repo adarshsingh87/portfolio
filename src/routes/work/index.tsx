@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { SITE } from '../../data/site'
 import { CASES, ENTRIES } from '../../data/work'
 import { VisibilityMark, caseTransitionName } from '../../components/work'
 import { Registered } from '../../components/registered'
@@ -10,6 +9,7 @@ import {
   absoluteUrl,
   jsonLd,
   pageMeta,
+  pageTitle,
 } from '../../lib/seo'
 
 const DESCRIPTION =
@@ -18,7 +18,7 @@ const DESCRIPTION =
 export const Route = createFileRoute('/work/')({
   head: () => ({
     meta: pageMeta({
-      title: `Work, ${SITE.name}`,
+      title: pageTitle('Work'),
       description: DESCRIPTION,
       path: '/work',
     }),
@@ -26,7 +26,7 @@ export const Route = createFileRoute('/work/')({
       jsonLd({
         '@type': 'CollectionPage',
         url: absoluteUrl('/work'),
-        name: `Work, ${SITE.name}`,
+        name: pageTitle('Work'),
         description: DESCRIPTION,
         isPartOf: { '@id': WEBSITE_ID },
         author: { '@id': PERSON_ID },
