@@ -116,6 +116,12 @@ export const Route = createRootRoute({
               '@id': PERSON_ID,
               name: SITE.name,
               url: absoluteUrl('/'),
+              image: {
+                '@type': 'ImageObject',
+                url: absoluteUrl(SITE.photo.src),
+                width: SITE.photo.width,
+                height: SITE.photo.height,
+              },
               description: SITE.description,
               jobTitle: 'CTO',
               worksFor: {

@@ -11,6 +11,7 @@ export const SITE = {
   company: 'Smoketrees Digital',
   companyUrl: 'https://smoketrees.in/',
   education: 'Computer Science, VIT Vellore',
+  photo: { src: '/adarsh-singh.jpg', width: 768, height: 1208 },
   // Kept under 160 characters so search results show all of it.
   description:
     'Adarsh Singh is CTO at Smoketrees Digital. His team builds reconciliation systems, ONDC integrations, a fashion app’s backend, and open-source templates.',
