@@ -85,7 +85,8 @@ function readAllMeta(includeDrafts = false): PostMeta[] {
     const { data, body } = parseFrontmatter(raw)
     const slug =
       data.slug || path.split('/').pop()?.replace(MD_EXT_RE, '') || 'untitled'
-    const draft = data.draft === 'true'
+    const scheduled = (data.date || '') > new Date().toISOString().slice(0, 10)
+    const draft = data.draft === 'true' || scheduled
     if (draft && !includeDrafts) continue
     if (!data.title) continue
     const words = body.split(WS_RE).length

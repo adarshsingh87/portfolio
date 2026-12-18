@@ -44,6 +44,7 @@ function getInternalPosts() {
     const raw = readFileSync(join(BLOG_DIR, file), 'utf8')
     const data = parseFrontmatter(raw)
     if (data.draft === 'true') continue
+    if ((data.date ?? '') > new Date().toISOString().slice(0, 10)) continue
     if (!data.title) continue
     const slug = data.slug ?? file.replace(/\.md$/, '')
     if (!slug) continue
