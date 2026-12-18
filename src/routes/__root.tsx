@@ -59,7 +59,9 @@ export const Route = createRootRoute({
           title: missing ? `Not found, ${SITE.name}` : SITE.title,
           description: SITE.description,
           path: '/',
-        }),
+        }).filter(
+          (tag) => !(missing && 'property' in tag && tag.property === 'og:url'),
+        ),
       ],
       links: [
         {
