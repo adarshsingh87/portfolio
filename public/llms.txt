@@ -31,6 +31,7 @@
 
 ## Notes (blog)
 
+- [Postgres's 65,535-parameter limit hit us at 3,000 rows](https://adarshsingh87.com/blog/postgres-65535-parameter-limit): A payroll run for 3,000 employees failed with error 08P01. One INSERT had passed the bind parameter limit. Why it happens, and the fix we chose.
 - [This site rebuilds itself every Monday](https://adarshsingh87.com/blog/how-this-site-builds-itself): I write one Markdown file. Build scripts make the share image, sitemap, RSS item and llms.txt entry, and a weekly GitHub Action redeploys the lot.
 - [Agent, harness, interface, tools: what each one is and how much to care](https://adarshsingh87.com/blog/agent-harness-interface-tools): An agent is a model running tools in a loop. The harness runs that loop, the interface is where you watch it. Which layer actually decides the quality.
 - [Configuration is code that nobody tests](https://adarshsingh87.com/blog/configuration-is-code-nobody-tests): 1,000+ gift card brands took 30 minutes each to check by hand. A validator now checks all of them in about 30 minutes. Why config needs scheduled tests.

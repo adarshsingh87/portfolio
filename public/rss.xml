@@ -6,7 +6,14 @@
     <atom:link href="https://adarshsingh87.com/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Notes by Adarsh Singh on backend systems, protocols, developer tooling, and the decisions behind them.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 01 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Postgres&apos;s 65,535-parameter limit hit us at 3,000 rows</title>
+      <link>https://adarshsingh87.com/blog/postgres-65535-parameter-limit</link>
+      <guid isPermaLink="true">https://adarshsingh87.com/blog/postgres-65535-parameter-limit</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+      <description>A payroll run for 3,000 employees failed with error 08P01. One INSERT had passed the bind parameter limit. Why it happens, and the fix we chose.</description>
+    </item>
     <item>
       <title>This site rebuilds itself every Monday</title>
       <link>https://adarshsingh87.com/blog/how-this-site-builds-itself</link>
