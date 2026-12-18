@@ -117,6 +117,12 @@ function Post() {
           </h1>
           <p className="post-dek">{post.description}</p>
           <p className="post-meta">
+            <span>
+              By{' '}
+              <Link to="/" rel="author">
+                {SITE.name}
+              </Link>
+            </span>
             <time dateTime={post.date}>{formatDate(post.date)}</time>
             <span>{post.readingMinutes} min read</span>
           </p>
@@ -125,6 +131,19 @@ function Post() {
           className="prose"
           dangerouslySetInnerHTML={{ __html: post.html }}
         />
+        <footer className="post-author">
+          <p>
+            <Link to="/" rel="author">
+              {SITE.name}
+            </Link>{' '}
+            is CTO at{' '}
+            <a href={SITE.companyUrl} target="_blank" rel="noopener noreferrer">
+              {SITE.company}
+            </a>
+            , a software studio in Bengaluru. He makes the architecture calls
+            and still writes code about half the week.
+          </p>
+        </footer>
       </article>
       {others.length > 0 ? (
         <aside className="post-more" aria-labelledby="more-title">
