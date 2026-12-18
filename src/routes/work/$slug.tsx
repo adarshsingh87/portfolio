@@ -31,14 +31,19 @@ export const Route = createFileRoute('/work/$slug')({
     const path = `/work/${loaderData.slug}`
     const image = `${SITE.domain}/work/${loaderData.slug}.png`
     return {
-      meta: pageMeta({
-        title,
-        description: loaderData.line,
-        path,
-        type: 'article',
-        image,
-        imageAlt: `${loaderData.title}: ${loaderData.line}`,
-      }),
+      meta: [
+        ...pageMeta({
+          title,
+          description: loaderData.line,
+          path,
+          type: 'article',
+          image,
+          imageAlt: `${loaderData.title}: ${loaderData.line}`,
+        }),
+        { property: 'article:published_time', content: loaderData.published },
+        { property: 'article:modified_time', content: loaderData.updated },
+        { property: 'article:author', content: SITE.name },
+      ],
       scripts: [
         jsonLd({
           '@graph': [
@@ -49,6 +54,8 @@ export const Route = createFileRoute('/work/$slug')({
               url: absoluteUrl(path),
               mainEntityOfPage: absoluteUrl(path),
               image,
+              datePublished: loaderData.published,
+              dateModified: loaderData.updated,
               inLanguage: 'en',
               author: PERSON_REF,
               isPartOf: { '@id': WEBSITE_ID },

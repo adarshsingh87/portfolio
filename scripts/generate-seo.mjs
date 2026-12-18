@@ -84,14 +84,20 @@ function getExternalPosts() {
   }
 }
 
-// Case study slugs, read from the CASES array in src/data/work.ts.
-function getCaseSlugs() {
+function getCases() {
   try {
     const src = readFileSync(WORK_TS, 'utf8')
     const start = src.indexOf('export const CASES')
     const end = src.indexOf('export const ENTRIES')
     const block = src.slice(start, end === -1 ? undefined : end)
-    return [...block.matchAll(/^\s{4}slug: '([^']+)'/gm)].map((m) => m[1])
+    return block
+      .split(/^\s{4}slug: /m)
+      .slice(1)
+      .map((chunk) => ({
+        slug: chunk.match(/^'([^']+)'/)?.[1],
+        updated: chunk.match(/^\s{4}updated: '([^']+)'/m)?.[1],
+      }))
+      .filter((c) => c.slug)
   } catch {
     return []
   }
@@ -109,13 +115,24 @@ function escapeXml(s) {
 function buildSitemap(posts, cases) {
   // Posts are newest first, so the latest one dates the pages that list it.
   const latest = posts[0]?.date || undefined
+  const latestCase = cases
+    .map((c) => c.updated)
+    .filter(Boolean)
+    .sort()
+    .at(-1)
   const urls = [
     { loc: `${SITE}/`, changefreq: 'weekly', priority: '1.0', lastmod: latest },
-    { loc: `${SITE}/work`, changefreq: 'monthly', priority: '0.8' },
-    ...cases.map((slug) => ({
-      loc: `${SITE}/work/${slug}`,
+    {
+      loc: `${SITE}/work`,
       changefreq: 'monthly',
       priority: '0.8',
+      lastmod: latestCase,
+    },
+    ...cases.map((c) => ({
+      loc: `${SITE}/work/${c.slug}`,
+      changefreq: 'monthly',
+      priority: '0.8',
+      lastmod: c.updated,
     })),
     {
       loc: `${SITE}/blog`,
@@ -223,7 +240,12 @@ function updateLlmsTxt(internal, external) {
 const internal = getInternalPosts()
 const external = getExternalPosts()
 
-const cases = getCaseSlugs()
+const cases = getCases()
+if (cases.length === 0 || cases.some((c) => !c.updated)) {
+  throw new Error(
+    `seo: could not read every case study slug and updated date from ${WORK_TS}`,
+  )
+}
 
 writeFileSync(SITEMAP_PATH, buildSitemap(internal, cases))
 writeFileSync(LLMS_PATH, updateLlmsTxt(internal, external))
